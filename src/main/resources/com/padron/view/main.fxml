@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.padron.controller.MainController"
+            style="-fx-background-color: #f0f3f4;">
+
+    <!-- ═══════════════════════════════════════
+         BARRA SUPERIOR (HEADER)
+    ═══════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #2980b9;
+                     -fx-padding: 12 20 12 20;">
+
+            <Label text="🏛 Padrón de Ciudadanos"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <!-- Espacio flexible -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Info de usuario -->
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="lblBienvenida" text="Usuario"
+                       style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblRol" text="Rol: —"
+                       style="-fx-text-fill: #aed6f1; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <!-- Botón cerrar sesión -->
+            <Button text="⬅ Salir"
+                    onAction="#onCerrarSesionClick"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 5;
+                           -fx-cursor: hand; -fx-padding: 6 14;"/>
+        </HBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════
+         CONTENIDO CENTRAL
+    ═══════════════════════════════════════ -->
+    <center>
+        <VBox spacing="0">
+
+            <!-- BARRA DE HERRAMIENTAS -->
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: #ecf0f1;
+                         -fx-padding: 12 20;
+                         -fx-border-color: #bdc3c7;
+                         -fx-border-width: 0 0 1 0;">
+
+                <!-- Búsqueda -->
+                <Label text="🔍 Buscar:"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar"
+                           promptText="DNI, nombre, email, dirección..."
+                           prefWidth="280"
+                           style="-fx-border-radius: 5; -fx-background-radius: 5;
+                                  -fx-padding: 6 10; -fx-font-size: 13px;"/>
+                <Button text="Buscar"
+                        onAction="#onBuscarClick"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                               -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 6 14;"/>
+                <Button text="✕ Limpiar"
+                        onAction="#onLimpiarBusquedaClick"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                               -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 6 14;"/>
+
+                <!-- Espacio flexible -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Botones CRUD (ocultos para CONSULTOR) -->
+                <Button fx:id="btnCrear" text="➕ Nuevo"
+                        onAction="#onCrearClick"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-background-radius: 5;
+                               -fx-cursor: hand; -fx-padding: 7 16;"/>
+                <Button fx:id="btnEditar" text="✏ Editar"
+                        onAction="#onEditarClick"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-background-radius: 5;
+                               -fx-cursor: hand; -fx-padding: 7 16;"/>
+                <Button fx:id="btnEliminar" text="🗑 Eliminar"
+                        onAction="#onEliminarClick"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-background-radius: 5;
+                               -fx-cursor: hand; -fx-padding: 7 16;"/>
+            </HBox>
+
+            <!-- TABLA DE CIUDADANOS -->
+            <TableView fx:id="tablaCiudadanos"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-font-size: 13px;">
+                <columns>
+                    <TableColumn fx:id="colDni"       text="DNI"           prefWidth="100"/>
+                    <TableColumn fx:id="colNombre"    text="Nombre"        prefWidth="200"/>
+                    <TableColumn fx:id="colDireccion" text="Dirección"     prefWidth="200"/>
+                    <TableColumn fx:id="colTelefono"  text="Teléfono"      prefWidth="120"/>
+                    <TableColumn fx:id="colEmail"     text="Email"         prefWidth="180"/>
+                    <TableColumn fx:id="colEstado"    text="Estado Civil"  prefWidth="120"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay ciudadanos registrados."
+                           style="-fx-text-fill: #95a5a6; -fx-font-size: 14px;"/>
+                </placeholder>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <!-- ═══════════════════════════════════════
+         BARRA INFERIOR (STATUS BAR)
+    ═══════════════════════════════════════ -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #2c3e50;
+                     -fx-padding: 6 20;">
+            <Label fx:id="lblEstado" text="Sistema iniciado."
+                   style="-fx-text-fill: #2ecc71; -fx-font-size: 12px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblContador" text="Total: 0 ciudadanos"
+                   style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
